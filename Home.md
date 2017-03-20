@@ -4,7 +4,7 @@
 
 ## How to Start
 
-1. **Action and Reaction:** In order to make a succesful AI for a game we have to consider how many this AI will be, to do that we need to know what our main character is able to do that will affect directly the NPCs, so if our main character is just able to deal damage with melee attacks our NPCs won't be affected by the "ATTACK" action of our player, let's see how this would simply be managed in our source code in a simple way.![Most Simple AI](http://imgur.com/L3Lxvtg)
+1. **Action and Reaction:** In order to make a succesful AI for a game we have to consider how many this AI will be, to do that we need to know what our main character is able to do that will affect directly the NPCs, so if our main character is just able to deal damage with melee attacks our NPCs won't be affected by the "ATTACK" action of our player, let's see how this would simply be managed in our source code in a simple way.![Most Simple AI](http://imgur.com/L3Lxvtg.png)
 
 
 2. **State Machines:** If you are new in creating AI state machines are a tool that will agilize and simplify that task, an Enemy AI could be simplified into for example 4 states: wander, attack, evade, and find aid.![FSM](http://imgur.com/OgHWyD8)
