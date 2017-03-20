@@ -7,6 +7,23 @@ The true beggining of the AI started with the real-time strategy games such as D
 
 Nowadays AI is used in videogames mostly for pathfinding and combat. Mixing different methods like [Bottom-Up AI Methods](https://en.wikipedia.org/wiki/Top-down_and_bottom-up_design) and the ones mentioned before.
 
+## Tactical AI elements
+
+1. **Visibility**: this element is related with the area of influence of an AI, every entity with AI will need an area of influence and an activation area(don't have to be different necessarly), for example an assassin could see a unit at 10 tiles of distance, but the other unit won't realize of his existance until the assassin is 3 tiles near him. When coding the best way to use this elemnt would be having to properties one for the influence area(how other entities react to this entity) and another one for the activation area(how this entity reacts to other entities).
+
+2. **Interaction Position** : once a unit is alerted to interact with another it needs to have a clear tile to start interacting with the other unit, we have to decide how units will be placed around other's to interact with it.
+
+> 2.1. Range and Melee: the interaction position will directly depend on the unit characteristic, if an enemy is trying to attack a unit his interaction position will be more far if it has a range attack than the enemy with a melee attack. That's why we have to take care about this 2 properties when setting the interaction position.
+
+> 2.2. Unreachable Areas: What if our enemy wants to reach a unit that is in the top of a locked tower, this enemy will constantly try to find a free tile closer to the unit, but if this unit doesn't move why do we keep trying to achieve it?
+An optimal solution would be to stay in an "alert" state, it would be middle point between the wander state and the attack state, we don't need to waste resources in pathfinding a new tile every time we are in range, we should call a state that will wait until the unit moves to a reachable position.
+
+> 2.3. Multi Unit Positioning: What happens if we have other enemies in all the positions that are in range of the unit that we want to attack. Let's take a look to this image:
+
+![](http://imgur.com/g9hq3lH.png)
+
+The problem here would be that there are tiles that are already used by other entities, that's where pathfinding comes in, and looks for an empty walkable tile. What if our target is completely surrounded of entites, we have to use a kind of "onion ring" of entites and wait until there is a tile to attack.
+
 ## How to Implenet an AI into a 2D game
 
 1. **Action and Reaction:** In order to make a succesful AI for a game we have to consider how many this AI will be, to do that we need to know what our main character is able to do that will affect directly the NPCs, so if our main character is just able to deal damage with melee attacks our NPCs won't be affected by the "ATTACK" action of our player, let's see how this would simply be managed in our source code in a simple way.
@@ -40,6 +57,8 @@ How to use them in our game code, having a FSM(finite state machine) will let us
 //Insert photo of the class
 
 5. **Implement the NPC brain** : If we want the AI work properly our entities need to send to the FSM their current state, so we will have a FSM() function inside all the entities that will need AI. 
+
+//insert photo of a Entity 
 ## Interesting Links:
 
 [State Machines Article](https://gamedevelopment.tutsplus.com/tutorials/finite-state-machines-theory-and-implementation--gamedev-11867)
