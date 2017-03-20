@@ -1,4 +1,5 @@
-# Tactical-AI wiki!
+# Tactical-AI 
+Author: Pau Bonet Vall Llebrera
 
 ## Introduction
 The first videogames where simply logic games without AI, but as the years passed more features were added in the videogames world such as stored patterns in games like Speed Race(1974), and when the microprocessor was added random elements where also added into videogames. Around the 80's games like Space Invaders and Pac-Man started to have functionabilities that would depend on the players' input
@@ -9,7 +10,12 @@ Nowadays AI is used in videogames mostly for pathfinding and combat. Mixing diff
 
 ## Tactical AI elements
 
-1. **Visibility**: this element is related with the area of influence of an AI, every entity with AI will need an area of influence and an activation area(don't have to be different necessarly), for example an assassin could see a unit at 10 tiles of distance, but the other unit won't realize of his existance until the assassin is 3 tiles near him. When coding the best way to use this elemnt would be having to properties one for the influence area(how other entities react to this entity) and another one for the activation area(how this entity reacts to other entities).
+1. **Visibility**: this element is related with the area of influence of an AI, every entity with AI will need an area of influence and an activation area(don't have to be different necessarly), for example an assassin could see a unit at 10 tiles of distance, but the other unit won't realize of his existance until the assassin is 3 tiles near him. 
+
+![Example of Visibility Area](http://imgur.com/S1Qumbc.png)
+
+When coding the best way to use this elemnt would be having to properties one for the influence area(how other entities react to this entity) and another one for the activation area(how this entity reacts to other entities).
+
 
 2. **Interaction Position** : once a unit is alerted to interact with another it needs to have a clear tile to start interacting with the other unit, we have to decide how units will be placed around other's to interact with it.
 
