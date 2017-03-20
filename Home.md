@@ -7,7 +7,7 @@ The true beggining of the AI started with the real-time strategy games such as D
 
 Nowadays AI is used in videogames mostly for pathfinding and combat. Mixing different methods like [Bottom-Up AI Methods](https://en.wikipedia.org/wiki/Top-down_and_bottom-up_design) and the ones mentioned before.
 
-## How to Implenet and AI into a 2D game
+## How to Implenet an AI into a 2D game
 
 1. **Action and Reaction:** In order to make a succesful AI for a game we have to consider how many this AI will be, to do that we need to know what our main character is able to do that will affect directly the NPCs, so if our main character is just able to deal damage with melee attacks our NPCs won't be affected by the "ATTACK" action of our player, let's see how this would simply be managed in our source code in a simple way.
 
@@ -35,7 +35,11 @@ Translated to our code, the 4 states would be 4 functions that will be executed 
 
 How to use them in our game code, having a FSM(finite state machine) will let us to only call the correct function in every game Update(), and call the transition function in the PreUpdate(), the idea is that this transition function should give us information about which state function the FSM will use in the following frame. 
 
+4. **Implement a Finite-State Machine** : To begin with the implementation we should make a FSM class that will manage the states, so we will need one variable to store the current state (curr_state) and a function to modify it.
 
+//Insert photo of the class
+
+5. **Implement the NPC brain** : If we want the AI work properly our entities need to send to the FSM their current state, so we will have a FSM() function inside all the entities that will need AI. 
 ## Interesting Links:
 
 [State Machines Article](https://gamedevelopment.tutsplus.com/tutorials/finite-state-machines-theory-and-implementation--gamedev-11867)
