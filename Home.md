@@ -1,13 +1,36 @@
 # Tactical-AI wiki!
 
 ## Introduction
+The first videogames where simply logic games without AI, but as the years passed more features were added in the videogames world such as stored patterns in games like Speed Race(1974), and when the microprocessor was added random elements where also added into videogames. Around the 80's games like Space Invaders and Pac-Man started to have functionabilities that would depend on the players' input
 
-## How to Start
+The true beggining of the AI started with the real-time strategy games such as Dune II, that used finite state machines that took in account real-time decisions pathfinding and game economic decisions.
 
-1. **Action and Reaction:** In order to make a succesful AI for a game we have to consider how many this AI will be, to do that we need to know what our main character is able to do that will affect directly the NPCs, so if our main character is just able to deal damage with melee attacks our NPCs won't be affected by the "ATTACK" action of our player, let's see how this would simply be managed in our source code in a simple way.![Most Simple AI](http://imgur.com/L3Lxvtg.png)
+Nowadays AI is used in videogames mostly for pathfinding and combat. Mixing different methods like [Bottom-Up AI Methods](https://en.wikipedia.org/wiki/Top-down_and_bottom-up_design) and the ones mentioned before.
 
+## How to Implenet and AI into a 2D game
 
-2. **State Machines:** If you are new in creating AI state machines are a tool that will agilize and simplify that task, an Enemy AI could be simplified into for example 4 states: wander, attack, evade, and find aid.![FSM](http://imgur.com/OgHWyD8)
+1. **Action and Reaction:** In order to make a succesful AI for a game we have to consider how many this AI will be, to do that we need to know what our main character is able to do that will affect directly the NPCs, so if our main character is just able to deal damage with melee attacks our NPCs won't be affected by the "ATTACK" action of our player, let's see how this would simply be managed in our source code in a simple way.
+
+For example, in the next image we will see a Mario Scene with some enemies around, (without taking in account the real game functionalities) our enemy could change his behaviour depending on the actual Power-Up that Marios has, if this enemy is inside Mario's range he will try to attack him in order to survive.
+
+![](http://imgur.com/QdFk8ct.jpg)
+
+That's why knowing what our NPC's and our main character skills it's so important, we have to know how do they interact with each other to start building connections between them.
+
+![Most Simple AI](http://imgur.com/L3Lxvtg.png)
+
+2. **Define the States** :Once we know how the entities of the game interact with each other, we have to make a list with the states of each entity and how other entities will make these states change.
+
+Entity 1:
+> 1. Wander: if we don't have an enemy near we will keep a wander state, it could be walking with a pattern or staying in the same place until some other state is activate it.
+> 2. Attack: if we have an enemy in our range we will attack them
+> 3. Evade: this state will be activate it if and enemy attack it's coming and we are not currently attacking.
+> 4. Find Aid: this state will be activate it if we are low on HP.
+
+3. **Use a Finite-State Machine** :If you are new in creating AI, state machines are a tool that will agilize and simplify that task, an Entity AI could be simplified into for example 4 states: wander, attack, evade, and find aid.
+
+![FSM](http://imgur.com/OgHWyD8.png)
+
 Translated to our code, the 4 states would be 4 functions that will be executed depending on the transition conditions, this transitions are the arrows that connect them, and in our code it will be statements (normally controlled also by functions).
 
 How to use them in our game code, having a FSM(finite state machine) will let us to only call the correct function in every game Update(), and call the transition function in the PreUpdate(), the idea is that this transition function should give us information about which state function the FSM will use in the following frame. 
